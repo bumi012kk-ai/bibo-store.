@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBO MIND | متجر إلكتروني متعدد البائعين</title>
+    <!-- خط Cairo الأنيق للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070b14',
+                            900: '#0c1322',
+                            800: '#131f37',
+                            700: '#1c2d4f',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        royal: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #070b14;
+            color: #f1f5f9;
+            scroll-behavior: smooth;
+        }
+        /* تأثيرات التمرير الناعم والبطاقات */
+        .glass-card {
+            background: rgba(19, 31, 55, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.14);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+        }
+        .hero-bg {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.22), transparent 45%),
+                radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.16), transparent 45%),
+                linear-gradient(180deg, #0c1322 0%, #070b14 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- إشعار عائم (Toast) بديل لـ alert -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden transition-all duration-300">
+        <div class="bg-navy-800 border border-gold-400/50 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <span id="toast-icon" class="text-gold-400 text-lg">✓</span>
+            <span id="toast-message" class="text-sm font-semibold">تم بنجاح</span>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center shadow-lg shadow-gold-500/20 text-navy-950 font-black text-xl group-hover:scale-105 transition">
+                        B
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg sm:text-xl font-black tracking-wide text-white">BIBO <span class="text-gold-400">MIND</span></span>
+                        <span class="hidden sm:block text-[10px] text-slate-400 font-medium">منصة التسوق والبيع الذكية</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (ديسكتوب) -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#home" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-gold-400 hover:bg-white/5 transition">الرئيسية</a>
+                    <a href="#products" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-gold-400 hover:bg-white/5 transition">المنتجات</a>
+                    <a href="#sellers" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-gold-400 hover:bg-white/5 transition">انضم كبائع</a>
+                    <a href="#dashboard" class="px-3 py-2 rounded-xl text-sm font-semibold text-gold-400 bg-gold-500/10 border border-gold-400/20 hover:bg-gold-500/20 transition">لوحة التحكم +</a>
+                </nav>
+
+                <!-- أزرار التواصل والسلة -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AC%D8%B1%20BIBO%20MIND%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85"
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-bold transition">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+                        <span>تواصل معانا</span>
+                    </a>
+
+                    <button onclick="toggleCart(true)" class="relative p-2.5 rounded-xl bg-navy-800 border border-white/10 hover:border-gold-400/50 text-white transition flex items-center gap-2">
+                        <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span id="cart-count" class="w-5 h-5 rounded-full gold-gradient text-navy-950 text-xs font-black flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- زر القائمة للموبايل -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-navy-800 border border-white/10 text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-4 py-3 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/5">الرئيسية</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/5">المنتجات</a>
+            <a href="#sellers" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/5">انضم كبائع</a>
+            <a href="#dashboard" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-gold-400 bg-gold-500/10 border border-gold-400/20">لوحة التحكم + إضافة منتج</a>
+            <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AC%D8%B1%20BIBO%20MIND" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-300 bg-emerald-500/10 text-center">تواصل معانا عبر واتساب (01065812014)</a>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي (Hero Section) -->
+    <section id="home" class="hero-bg relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/30 text-gold-400 text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        منصة متكاملة للزبائن والبائعين • طلب فوري عبر واتساب
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+                        تسوق بأناقة أو ابدأ البيع على
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-400 to-amber-200 block mt-2">
+                            BIBO MIND
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        اكتشف أفضل المنتجات المختارة بعناية، واطلبها مباشرة عبر الواتساب بضغطة واحدة.
+                        لو عندك منتجات وعايز تبيعها؟ اشترك معنا واعرض منتجاتك أمام آلاف الزبائن بباقات مرنة تبدأ من <strong class="text-gold-400">50 جنيه فقط</strong>!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#products" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl gold-gradient text-navy-950 font-black text-sm sm:text-base shadow-lg shadow-gold-500/20 hover:brightness-110 transition text-center">
+                            تصفح المنتجات الآن
+                        </a>
+                        <a href="#sellers" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-royal-600/20 border border-royal-500/40 text-white hover:bg-royal-600 font-bold text-sm sm:text-base transition text-center">
+                            ابدأ البيع على BIBO MIND
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة إحصائيات ومميزات سريعة -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                            <div>
+                                <p class="text-xs text-slate-400 font-semibold">رقم التواصل والمحفظة الرسمي</p>
+                                <p class="text-2xl font-black text-gold-400 tracking-wider mt-1" dir="ltr">01065812014</p>
+                            </div>
+                            <button onclick="copyWalletNumber()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-navy-950 text-xs font-bold transition">
+                                نسخ الرقم
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-navy-900/70 rounded-2xl p-4 border border-white/5">
+                                <p class="text-gold-400 text-2xl font-black">5 ج.م</p>
+                                <p class="text-xs text-slate-300 mt-1">رسوم منصة ثابتة على القطعة (يدفعها الزبون)</p>
+                            </div>
+                            <div class="bg-navy-900/70 rounded-2xl p-4 border border-white/5">
+                                <p class="text-royal-500 text-2xl font-black">50 / 150</p>
+                                <p class="text-xs text-slate-300 mt-1">باقات أسبوعية وشهرية للبائعين</p>
+                            </div>
+                        </div>
+                        <div class="mt-5 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm text-emerald-200 font-semibold">الطلبات تصل فوراً على الواتساب</span>
+                            <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BIBO%20MIND%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:underline whitespace-nowrap">افتح المحادثة ←</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات (للزبائن) -->
+    <section id="products" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">أحدث المنتجات</h2>
+                <p class="text-sm text-slate-400 mt-1">يُضاف <span class="text-gold-400 font-bold">5 ج.م رسوم منصة BIBO MIND</span> تلقائياً لكل قطعة ليدفعها الزبون عند الاستلام/الطلب.</p>
+            </div>
+            <!-- شريط التصنيفات (Filters) -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- يتم توليد الأزرار ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- شبكة عرض المنتجات -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد البطاقات ديناميكياً بالجافاسكريبت -->
+        </div>
+
+        <div id="empty-products" class="hidden text-center py-16 glass-card rounded-3xl mt-6">
+            <p class="text-lg font-bold text-slate-300">لا توجد منتجات في هذا التصنيف حالياً</p>
+            <a href="#dashboard" class="inline-block mt-4 px-5 py-2.5 rounded-xl gold-gradient text-navy-950 text-sm font-bold">أضف أول منتج من لوحة التحكم</a>
+        </div>
+    </section>
+
+    <!-- قسم البائعين والاشتراكات -->
+    <section id="sellers" class="py-14 sm:py-20 bg-navy-900/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-royal-600/20 border border-royal-500/30 text-blue-300 text-xs font-bold mb-3">للبائعين وأصحاب المتاجر</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white">اعرض منتجاتك على <span class="text-gold-400">BIBO MIND</span></h2>
+                <p class="text-sm sm:text-base text-slate-300 mt-3">
+                    اختر الباقة المناسبة لك، حوّل قيمة الاشتراك على فودافون كاش، وابعت الإيصال على الواتساب لتفعيل حسابك فوراً.
+                </p>
+            </div>
+
+            <!-- باقتي الاشتراك -->
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
+                <!-- الباقة الأسبوعية -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-blue-400/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-black text-white">الباقة الأسبوعية</h3>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-slate-200">مرنة للتجربة</span>
+                        </div>
+                        <div class="flex items-baseline gap-1.5 mb-6">
+                            <span class="text-4xl sm:text-5xl font-black text-white">50</span>
+                            <span class="text-gold-400 font-bold">جنيه مصري / أسبوع</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> عرض منتجاتك طوال الأسبوع على المتجر</li>
+                            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> زر طلب مباشر عبر واتساب باسم متجرك</li>
+                            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> عمولة ثابتة 5 جنيه على كل منتج يُباع <span class="text-gold-400">(يدفعها الزبون)</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BIBO%20MIND%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A9%20(50%20%D8%AC%D9%86%D9%8A%D9%87)%20%D9%84%D8%B9%D8%B1%D8%B6%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%8A."
+                       target="_blank" rel="noopener noreferrer"
+                       onclick="selectSellerPlanFromCard('weekly')"
+                       class="w-full py-3.5 rounded-2xl bg-navy-700 hover:bg-royal-600 text-white font-bold text-center transition">
+                        اشترك في الباقة الأسبوعية
+                    </a>
+                </div>
+
+                <!-- الباقة الشهرية -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-gold-400/60 shadow-xl shadow-gold-500/10 relative overflow-hidden">
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-full gold-gradient text-navy-950 text-xs font-black">
+                        الأكثر توفيراً
+                    </div>
+                    <div>
+                        <div class="mb-4">
+                            <h3 class="text-xl font-black text-white">الباقة الشهرية</h3>
+                        </div>
+                        <div class="flex items-baseline gap-1.5 mb-6">
+                            <span class="text-4xl sm:text-5xl font-black text-gold-400">150</span>
+                            <span class="text-slate-200 font-bold">جنيه مصري / شهر</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                            <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> عرض غير محدود لمنتجاتك طوال الشهر</li>
+                            <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> أولوية في الظهور بالصفحة الرئيسية</li>
+                            <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> دعم فني مباشر وترويج عبر واتساب</li>
+                            <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> عمولة ثابتة 5 جنيه على كل منتج يُباع <span class="text-gold-400">(يدفعها الزبون)</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BIBO%20MIND%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9%20(150%20%D8%AC%D9%86%D9%8A%D9%87)%20%D9%84%D8%B9%D8%B1%D8%B6%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%8A."
+                       target="_blank" rel="noopener noreferrer"
+                       onclick="selectSellerPlanFromCard('monthly')"
+                       class="w-full py-3.5 rounded-2xl gold-gradient text-navy-950 font-black text-center hover:brightness-110 transition shadow-lg shadow-gold-500/20">
+                        اشترك في الباقة الشهرية
+                    </a>
+                </div>
+            </div>
+
+            <!-- صندوق الدفع فودافون كاش -->
+            <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-l from-red-950/60 via-navy-800 to-navy-800 border border-red-500/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-right">
+                    <p class="text-xs font-bold text-red-400 mb-1">الدفع عبر محفظة فودافون كاش</p>
+                    <p class="text-3xl sm:text-4xl font-black text-white tracking-wider" dir="ltr">01065812014</p>
+                    <p class="text-xs text-slate-300 mt-2">بعد التحويل اضغط على زر إرسال الإيصال لتفعيل اشتراكك فوراً.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                    <button onclick="copyWalletNumber()" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        نسخ الرقم
+                    </button>
+                    <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BIBO%20MIND%D8%8C%20%D9%82%D9%85%D8%AA%20%D8%A8%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%82%D9%8A%D9%85%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%B9%D9%84%D9%89%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%81%D8%B8%D8%A9%2001065812014%20%D9%88%D9%87%D8%B0%D9%87%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D9%8A%D8%B5%D8%A7%D9%84%20%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%D9%83%D8%A8%D8%A7%D8%A6%D8%B9."
+                       target="_blank" rel="noopener noreferrer"
+                       class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition text-center">
+                        إرسال إيصال التحويل عبر واتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- لوحة التحكم وإضافة المنتجات -->
+    <section id="dashboard" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="mb-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-white">لوحة التحكم وإضافة المنتجات</h2>
+            <p class="text-sm text-slate-400 mt-1">أضف منتجاتك مع الصور الفورية ليظهر المنتج مباشرة في المتجر ويُحفظ تلقائياً في جهازك.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- نموذج إضافة منتج -->
+            <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+                <!-- التبديل بين صاحب المتجر وبائع جديد -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-navy-950 border border-white/10 mb-6">
+                    <button type="button" id="mode-owner" onclick="setDashboardMode('owner')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition gold-gradient text-navy-950">
+                        صاحب المتجر (مجاني)
+                    </button>
+                    <button type="button" id="mode-seller" onclick="setDashboardMode('seller')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">
+                        بائع جديد (باقة 50 / 150)
+                    </button>
+                </div>
+
+                <!-- تنبيه البائع الجديد -->
+                <div id="seller-plan-box" class="hidden mb-6 p-4 rounded-2xl bg-royal-600/10 border border-royal-500/30">
+                    <label class="block text-xs font-bold text-blue-300 mb-2">اختر باقة الاشتراك الخاصة بك:</label>
+                    <select id="seller-plan" class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400">
+                        <option value="weekly">الباقة الأسبوعية — 50 ج.م / أسبوع</option>
+                        <option value="monthly">الباقة الشهرية — 150 ج.م / شهر</option>
+                    </select>
+                    <p class="text-[11px] text-slate-300 mt-2">
+                        تأكد من تحويل الاشتراك إلى رقم المحفظة <strong class="text-gold-400">01065812014</strong> وإرسال الإيصال على الواتساب.
+                    </p>
+                </div>
+
+                <form id="add-product-form" onsubmit="handleAddProduct(event)" class="space-y-5">
+                    <!-- زر إضافة الصور المميز (+) -->
+                    <div>
+                        <label for="product-images-input" class="block text-sm font-bold text-white mb-2">صور المنتج</label>
+                        <input type="file" id="product-images-input" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label for="product-images-input"
+                                class="w-full sm:w-44 h-36 rounded-2xl border-2 border-dashed border-gold-400/60 bg-gold-500/5 hover:bg-gold-500/15 hover:border-gold-400 transition flex flex-col items-center justify-center gap-2 group cursor-pointer select-none">
+                                <div class="w-12 h-12 rounded-2xl gold-gradient text-navy-950 flex items-center justify-center text-3xl font-black shadow-lg shadow-gold-500/20 group-hover:scale-110 transition">
+                                    +
+                                </div>
+                                <span class="text-xs font-bold text-gold-300">إضافة صور المنتج</span>
+                                <span class="text-[10px] text-slate-400">صورة أو أكثر من جهازك</span>
+                            </label>
+
+                            <!-- معاينة الصور المرفوعة -->
+                            <div id="images-preview" class="flex flex-wrap gap-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="prod-name" class="block text-sm font-bold text-slate-200 mb-1.5">اسم المنتج *</label>
+                            <input type="text" id="prod-name" required placeholder="مثال: ساعة ذكية فاخرة"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label for="prod-seller" class="block text-sm font-bold text-slate-200 mb-1.5">اسم البائع / المتجر *</label>
+                            <input type="text" id="prod-seller" required value="BIBO MIND" placeholder="اسمك أو اسم متجرك"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-gold-400">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="prod-price" class="block text-sm font-bold text-slate-200 mb-1.5">سعر البائع (جنيه) *</label>
+                            <input type="number" id="prod-price" required min="1" step="1" placeholder="مثال: 250" oninput="updatePricePreview()"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label for="prod-category" class="block text-sm font-bold text-slate-200 mb-1.5">التصنيف *</label>
+                            <select id="prod-category"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400">
+                                <option value="ملابس وإكسسوارات">ملابس وإكسسوارات</option>
+                                <option value="إلكترونيات">إلكترونيات</option>
+                                <option value="منتجات يدوية">منتجات يدوية</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- معاينة تلقائية للسعر النهائي للزبون -->
+                    <div class="p-3.5 rounded-2xl bg-navy-900/90 border border-gold-400/20 flex items-center justify-between text-sm">
+                        <span class="text-slate-300">السعر النهائي للزبون (بعد إضافة 5 ج.م رسوم المنصة):</span>
+                        <span id="final-price-preview" class="text-gold-400 font-black text-base">5 ج.م</span>
+                    </div>
+
+                    <div>
+                        <label for="prod-desc" class="block text-sm font-bold text-slate-200 mb-1.5">وصف مختصر للمنتج</label>
+                        <textarea id="prod-desc" rows="3" placeholder="اكتب مميزات المنتج والمقاسات أو الألوان المتاحة..."
+                            class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-gold-400 resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-navy-950 font-black text-base shadow-lg shadow-gold-500/20 hover:brightness-110 transition">
+                        نشر المنتج في المتجر الآن
+                    </button>
+                </form>
+            </div>
+
+            <!-- قائمة المنتجات المضافة في لوحة التحكم -->
+            <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                    <h3 class="text-lg font-black text-white">إدارة المنتجات الحالية</h3>
+                    <span id="admin-products-count" class="px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold">0</span>
+                </div>
+                <div id="admin-products-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                    <!-- يتم توليدها ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="mt-auto bg-navy-950 border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <p class="text-lg font-black text-white">BIBO <span class="text-gold-400">MIND</span></p>
+                <p class="text-xs text-slate-400 mt-1">جميع الحقوق محفوظة © 2026 • منصة التسوق والبيع المباشر</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400">واتساب ومحفظة: <strong class="text-gold-400" dir="ltr">01065812014</strong></span>
+                <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BIBO%20MIND" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                    تواصل معانا
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم -->
+    <a href="https://wa.me/201065812014?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AC%D8%B1%20BIBO%20MIND%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="تواصل معنا عبر واتساب"
+       class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center hover:scale-110 transition">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    </a>
+
+    <!-- درج سلة المشتريات (Cart Drawer) -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-navy-900 border-r border-white/10 z-[70] transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <h3 class="text-lg font-black text-white">سلة المشتريات</h3>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- يتم توليد العناصر ديناميكياً -->
+        </div>
+
+        <div class="p-5 border-t border-white/10 bg-navy-950/60 space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-300">
+                <span>مجموع المنتجات</span>
+                <span id="cart-subtotal" class="font-bold text-white">0 ج.م</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-300">
+                <span>رسوم منصة BIBO MIND (5 ج.م × القطع)</span>
+                <span id="cart-fees" class="font-bold text-gold-400">0 ج.م</span>
+            </div>
+            <div class="flex items-center justify-between text-base font-black text-white pt-2 border-t border-white/10">
+                <span>الإجمالي النهائي</span>
+                <span id="cart-total" class="text-gold-400">0 ج.م</span>
+            </div>
+            <a id="checkout-wa-btn" href="https://wa.me/201065812014" target="_blank" rel="noopener noreferrer"
+               onclick="return handleCheckoutClick(event)"
+               class="block w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-center text-sm transition shadow-lg shadow-emerald-600/20">
+                إتمام الطلب عبر واتساب
+            </a>
+        </div>
+    </aside>
+
+    <script>
+        const WA_NUMBER = '201065812014';
+        const DISPLAY_PHONE = '01065812014';
+        const PLATFORM_FEE = 5;
+        const STORAGE_KEY = 'bibo_mind_products_v1';
+        const CATEGORIES = ['الكل', 'ملابس وإكسسوارات', 'إلكترونيات', 'منتجات يدوية', 'أخرى'];
+
+        const defaultProducts = [
+            {
+                id: 'p_default_1',
+                name: 'ساعة ذكية رياضية مقاومة للماء',
+                seller: 'BIBO MIND',
+                price: 450,
+                category: 'إلكترونيات',
+                desc: 'شاشة لمس عالية الدقة، قياس نبضات القلب والخطوات، بطارية تدوم طويلاً مع شاحن مغناطيسي.',
+                images: ['https://placehold.co/600x420/131f37/fbbf24?text=Smart+Watch']
+            },
+            {
+                id: 'p_default_2',
+                name: 'هودي قطن ثقيل أوفر سايز',
+                seller: 'BIBO MIND',
+                price: 380,
+                category: 'ملابس وإكسسوارات',
+                desc: 'خامة قطنية 100% مريحة وأنيقة، متوفر بمقاسات متعددة (M, L, XL, XXL).',
+                images: ['https://placehold.co/600x420/1c2d4f/fbbf24?text=BIBO+Hoodie']
+            },
+            {
+                id: 'p_default_3',
+                name: 'محفظة جلد طبيعي هاند ميد',
+                seller: 'BIBO MIND',
+                price: 220,
+                category: 'منتجات يدوية',
+                desc: 'صناعة يدوية فاخرة بخياطة متينة وجيوب متعددة للبطاقات والنقود.',
+                images: ['https://placehold.co/600x420/0c1322/fbbf24?text=Leather+Wallet']
+            }
+        ];
+
+        // حالة التطبيق
+        let products = loadProducts();
+        let activeCategory = 'الكل';
+        let cart = [];
+        let uploadedImages = [];
+        let dashboardMode = 'owner';
+
+        // تحميل المنتجات من localStorage
+        function loadProducts() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.warn('تعذر قراءة المنتجات المحفوظة:', e);
+            }
+            return [...defaultProducts];
+        }
+
+        function saveProducts() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+            } catch (e) {
+                showToast('حجم الصور كبير جداً على ذاكرة المتصفح، جرب صورة أصغر', '!');
+            }
+        }
+
+        // إشعار Toast
+        function showToast(msg, icon = '✓') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // فتح رابط واتساب بأمان ودعم للمعاينة والموبايل
+        function openWhatsAppUrl(url, statusMessage = 'جاري تحويلك إلى واتساب...') {
+            showToast(statusMessage);
+            try {
+                const win = window.open(url, '_blank', 'noopener,noreferrer');
+                if (!win) {
+                    window.location.href = url;
+                }
+            } catch (err) {
+                window.location.href = url;
+            }
+        }
+
+        // نسخ رقم المحفظة
+        function copyWalletNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = DISPLAY_PHONE;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ رقم المحفظة ${DISPLAY_PHONE}`);
+        }
+
+        // تبديل قائمة الموبايل
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // فتح/إغلاق سلة المشتريات
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // توليد أزرار التصنيفات
+        function renderFilters() {
+            const container = document.getElementById('category-filters');
+            if (!container) return;
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button type="button" onclick="selectCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+                            isActive
+                                ? 'gold-gradient text-navy-950 shadow-md shadow-gold-500/20'
+                                : 'bg-navy-800 text-slate-300 border border-white/10 hover:border-gold-400/40'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderFilters();
+            renderProducts();
+        }
+
+        // إنشاء رابط واتساب لطلب منتج واحد
+        function buildSingleProductWhatsAppUrl(product) {
+            const unitTotal = Number(product.price) + PLATFORM_FEE;
+            const lines = [
+                'مرحباً متجر *BIBO MIND*، أريد طلب المنتج التالي:',
+                `• المنتج: *${product.name}*`,
+                `• البائع: ${product.seller || 'BIBO MIND'}`,
+                `• التصنيف: ${product.category}`,
+                `• سعر المنتج: ${product.price} ج.م`,
+                `• رسوم المنصة: ${PLATFORM_FEE} ج.م`,
+                `• *الإجمالي المطلوب: ${unitTotal} ج.م*`
+            ];
+            return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        // عرض شبكة المنتجات للزبائن
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyBox = document.getElementById('empty-products');
+            if (!grid) return;
+
+            const filtered = activeCategory === 'الكل'
+                ? products
+                : products.filter(p => p.category === activeCategory);
+
+            if (!filtered.length) {
+                grid.innerHTML = '';
+                if (emptyBox) emptyBox.classList.remove('hidden');
+                return;
+            }
+            if (emptyBox) emptyBox.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(prod => {
+                const imgSrc = (prod.images && prod.images[0]) || `https://placehold.co/600x420/131f37/fbbf24?text=${encodeURIComponent(prod.name)}`;
+                const customerPrice = Number(prod.price) + PLATFORM_FEE;
+                const waUrl = buildSingleProductWhatsAppUrl(prod);
+
+                return `
+                    <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-gold-400/40 transition">
+                        <div>
+                            <div class="relative h-52 bg-navy-900 overflow-hidden">
+                                <img src="${imgSrc}" alt="${prod.name}"
+                                    onerror="this.src='https://placehold.co/600x420/131f37/fbbf24?text=BIBO+MIND'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-950/80 backdrop-blur text-gold-400 text-[11px] font-bold border border-gold-400/20">
+                                    ${prod.category}
+                                </span>
+                                ${prod.images && prod.images.length > 1 ? `
+                                    <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-black/70 text-white text-[11px] font-bold">
+                                        +${prod.images.length - 1} صور
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <div class="p-5">
+                                <div class="flex items-center justify-between gap-2 text-xs text-slate-400 mb-1.5">
+                                    <span>البائع: <strong class="text-slate-200">${prod.seller || 'BIBO MIND'}</strong></span>
+                                    <span class="text-gold-400 font-semibold">+${PLATFORM_FEE} ج.م رسوم</span>
+                                </div>
+                                <h3 class="text-lg font-black text-white mb-2 line-clamp-1">${prod.name}</h3>
+                                <p class="text-xs sm:text-sm text-slate-300 line-clamp-2 min-h-[2.5rem]">${prod.desc || 'منتج مميز متوفر الآن على متجر BIBO MIND.'}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-3 border-t border-white/10 space-y-3">
+                            <div class="flex items-baseline justify-between">
+                                <div>
+                                    <span class="text-xs text-slate-400 block">سعر المنتج: ${prod.price} ج.م</span>
+                                    <span class="text-xl font-black text-gold-400">${customerPrice} ج.م</span>
+                                    <span class="text-[11px] text-slate-400">للزبون</span>
+                                </div>
+                                <button type="button" onclick="addToCart('${prod.id}')"
+                                    class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 border border-white/10 text-xs font-bold text-white transition flex items-center gap-1.5">
+                                    <span class="text-base font-black leading-none">+</span>
+                                    <span>للسلة</span>
+                                </button>
+                            </div>
+
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                                class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm text-center transition">
+                                اطلب الآن عبر واتساب
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // إضافة منتج للسلة
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: prod.id,
+                    name: prod.name,
+                    seller: prod.seller || 'BIBO MIND',
+                    price: Number(prod.price),
+                    qty: 1
+                });
+            }
+            renderCart();
+            showToast(`تمت إضافة "${prod.name}" إلى السلة`);
+        }
+
+        function changeCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            renderCart();
+        }
+
+        // بناء رابط واتساب لإتمام طلب السلة
+        function buildCartWhatsAppUrl() {
+            let subtotal = 0;
+            let totalFees = 0;
+            const itemLines = cart.map((item, idx) => {
+                const itemSubtotal = item.price * item.qty;
+                const itemFee = PLATFORM_FEE * item.qty;
+                subtotal += itemSubtotal;
+                totalFees += itemFee;
+                return `${idx + 1}. *${item.name}* (${item.qty}×) — ${itemSubtotal + itemFee} ج.م (${item.price} + ${PLATFORM_FEE} رسوم/قطعة)`;
+            });
+
+            const grandTotal = subtotal + totalFees;
+            const message = [
+                'مرحباً متجر *BIBO MIND*، أريد إتمام الطلب التالي:',
+                '------------------------------',
+                ...itemLines,
+                '------------------------------',
+                `• مجموع المنتجات: ${subtotal} ج.م`,
+                `• إجمالي رسوم المنصة (5 ج.م/قطعة): ${totalFees} ج.م`,
+                `• *الإجمالي النهائي المطلوب: ${grandTotal} ج.م*`
+            ].join('\n');
+
+            return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        // تحديث واجهة السلة والعداد
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const countEl = document.getElementById('cart-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const feesEl = document.getElementById('cart-fees');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-wa-btn');
+
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            if (countEl) countEl.textContent = totalQty;
+
+            if (!container) return;
+
+            if (!cart.length) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <p class="text-base font-bold text-slate-300 mb-1">سلة المشتريات فارغة</p>
+                        <p class="text-xs">أضف منتجات من المتجر لبدء الطلب عبر واتساب.</p>
+                    </div>
+                `;
+                if (subtotalEl) subtotalEl.textContent = '0 ج.م';
+                if (feesEl) feesEl.textContent = '0 ج.م';
+                if (totalEl) totalEl.textContent = '0 ج.م';
+                if (checkoutBtn) checkoutBtn.href = `https://wa.me/${WA_NUMBER}`;
+                return;
+            }
+
+            let subtotal = 0;
+            let fees = 0;
+
+            container.innerHTML = cart.map(item => {
+                const itemSub = item.price * item.qty;
+                const itemFee = PLATFORM_FEE * item.qty;
+                subtotal += itemSub;
+                fees += itemFee;
+
+                return `
+                    <div class="p-4 rounded-2xl bg-navy-800/80 border border-white/10 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-black text-white">${item.name}</h4>
+                                <p class="text-xs text-gold-400 font-semibold">${item.price} ج.م + ${PLATFORM_FEE} ج.م رسوم للقطعة</p>
+                            </div>
+                            <button type="button" onclick="removeFromCart('${item.id}')" class="text-xs text-red-400 hover:underline font-bold">حذف</button>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-navy-950 text-white font-bold">-</button>
+                                <span class="text-sm font-black px-1">${item.qty}</span>
+                                <button type="button" onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-navy-950 text-white font-bold">+</button>
+                            </div>
+                            <span class="text-sm font-black text-white">${itemSub + itemFee} ج.م</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (subtotalEl) subtotalEl.textContent = `${subtotal} ج.م`;
+            if (feesEl) feesEl.textContent = `${fees} ج.م`;
+            if (totalEl) totalEl.textContent = `${subtotal + fees} ج.م`;
+            if (checkoutBtn) checkoutBtn.href = buildCartWhatsAppUrl();
+        }
+
+        // معاينة السعر النهائي في لوحة التحكم
+        function updatePricePreview() {
+            const priceInput = document.getElementById('prod-price');
+            const previewEl = document.getElementById('final-price-preview');
+            if (!priceInput || !previewEl) return;
+            const basePrice = Math.max(0, Number(priceInput.value) || 0);
+            previewEl.textContent = `${basePrice > 0 ? basePrice + PLATFORM_FEE : PLATFORM_FEE} ج.م`;
+        }
+
+        // تبديل وضع لوحة التحكم (صاحب المتجر / بائع جديد)
+        function setDashboardMode(mode) {
+            dashboardMode = mode;
+            const ownerBtn = document.getElementById('mode-owner');
+            const sellerBtn = document.getElementById('mode-seller');
+            const sellerBox = document.getElementById('seller-plan-box');
+            const sellerInput = document.getElementById('prod-seller');
+
+            if (mode === 'owner') {
+                ownerBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition gold-gradient text-navy-950';
+                sellerBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
+                sellerBox.classList.add('hidden');
+                if (sellerInput && !sellerInput.value.trim()) sellerInput.value = 'BIBO MIND';
+            } else {
+                sellerBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition gold-gradient text-navy-950';
+                ownerBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
+                sellerBox.classList.remove('hidden');
+                if (sellerInput && sellerInput.value.trim() === 'BIBO MIND') sellerInput.value = '';
+            }
+        }
+
+        function selectSellerPlanFromCard(plan) {
+            setDashboardMode('seller');
+            const planSelect = document.getElementById('seller-plan');
+            if (planSelect) planSelect.value = plan;
+        }
+
+        // ضغط وقراءة الصور المختارة من الجهاز
+        function compressImageFile(file, maxWidth = 800, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleImageUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            for (const file of files) {
+                try {
+                    const dataUrl = await compressImageFile(file);
+                    uploadedImages.push(dataUrl);
+                } catch (err) {
+                    console.error('خطأ في قراءة الصورة:', err);
+                }
+            }
+            event.target.value = '';
+            renderImagePreviews();
+            showToast(`تمت إضافة ${files.length} صورة للمعاينة`);
+        }
+
+        function renderImagePreviews() {
+            const container = document.getElementById('images-preview');
+            if (!container) return;
+            container.innerHTML = uploadedImages.map((src, index) => `
+                <div class="relative w-24 h-24 rounded-2xl overflow-hidden border border-gold-400/40 bg-navy-900 group">
+                    <img src="${src}" alt="معاينة ${index + 1}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeUploadedImage(${index})"
+                        class="absolute top-1 left-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-black flex items-center justify-center shadow">
+                        ✕
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeUploadedImage(index) {
+            uploadedImages.splice(index, 1);
+            renderImagePreviews();
+            showToast('تم حذف الصورة من المعاينة');
+        }
+
+        // إضافة منتج جديد من لوحة التحكم
+        function handleAddProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('prod-name').value.trim();
+            const sellerInput = document.getElementById('prod-seller').value.trim();
+            const price = Number(document.getElementById('prod-price').value);
+            const category = document.getElementById('prod-category').value;
+            const desc = document.getElementById('prod-desc').value.trim();
+
+            if (!name || !price || price <= 0) {
+                showToast('يرجى إدخال اسم المنتج وسعر صحيح', '!');
+                return;
+            }
+
+            const sellerName = sellerInput || (dashboardMode === 'owner' ? 'BIBO MIND' : 'بائع مشترك');
+            const newProduct = {
+                id: 'p_' + Date.now(),
+                name,
+                seller: sellerName,
+                price,
+                category,
+                desc,
+                images: uploadedImages.length
+                    ? [...uploadedImages]
+                    : [`https://placehold.co/600x420/131f37/fbbf24?text=${encodeURIComponent(name)}`]
+            };
+
+            products.unshift(newProduct);
+            saveProducts();
+            renderProducts();
+            renderAdminProducts();
+
+            event.target.reset();
+            if (dashboardMode === 'owner') {
+                document.getElementById('prod-seller').value = 'BIBO MIND';
+            }
+            uploadedImages = [];
+            renderImagePreviews();
+            updatePricePreview();
+
+            showToast(`تم نشر "${name}" في المتجر بنجاح!`);
+            document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // حذف منتج من لوحة التحكم
+        function deleteProduct(productId) {
+            products = products.filter(p => p.id !== productId);
+            cart = cart.filter(item => item.id !== productId);
+            saveProducts();
+            renderProducts();
+            renderAdminProducts();
+            renderCart();
+            showToast('تم حذف المنتج من المتجر');
+        }
+
+        // عرض قائمة المنتجات في لوحة التحكم
+        function renderAdminProducts() {
+            const listEl = document.getElementById('admin-products-list');
+            const countEl = document.getElementById('admin-products-count');
+            if (countEl) countEl.textContent = products.length;
+            if (!listEl) return;
+
+            if (!products.length) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">لا توجد منتجات مضافة حالياً.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = products.map(prod => {
+                const thumb = (prod.images && prod.images[0]) || 'https://placehold.co/100x100/131f37/fbbf24?text=BM';
+                const totalForBuyer = Number(prod.price) + PLATFORM_FEE;
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-navy-900/80 border border-white/10">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${thumb}" alt="${prod.name}"
+                                onerror="this.src='https://placehold.co/100x100/131f37/fbbf24?text=BM'"
+                                class="w-12 h-12 rounded-xl object-cover shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-white truncate">${prod.name}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${prod.seller || 'BIBO MIND'} • ${prod.price} ج.م (${totalForBuyer} ج.م للزبون)</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteProduct('${prod.id}')"
+                            class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-600 text-red-300 hover:text-white text-xs font-bold shrink-0 transition">
+                            حذف
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // معالجة الضغط على زر إتمام الطلب عبر واتساب
+        function handleCheckoutClick(event) {
+            if (!cart.length) {
+                if (event) event.preventDefault();
+                showToast('السلة فارغة! أضف منتجاً أولاً', '!');
+                return false;
+            }
+            const url = buildCartWhatsAppUrl();
+            const btn = document.getElementById('checkout-wa-btn');
+            if (btn) btn.href = url;
+            if (event) event.preventDefault();
+            openWhatsAppUrl(url, 'جاري تحويلك إلى واتساب لإتمام الطلب...');
+            return false;
+        }
+
+        // إتمام الطلب من السلة عبر واتساب
+        function checkoutViaWhatsApp() {
+            if (!cart.length) {
+                showToast('السلة فارغة! أضف منتجاً أولاً', '!');
+                return;
+            }
+            const url = buildCartWhatsAppUrl();
+            openWhatsAppUrl(url, 'جاري تحويلك إلى واتساب لإتمام الطلب...');
+        }
+
+        // التشغيل الأولي
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFilters();
+            renderProducts();
+            renderAdminProducts();
+            renderCart();
+            updatePricePreview();
+
+            // ربط جميع روابط واتساب في الصفحة لضمان عمل التحويل بسلاسة
+            document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+                if (link.id === 'checkout-wa-btn') return;
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href) {
+                        e.preventDefault();
+                        openWhatsAppUrl(href, 'جاري فتح واتساب على الرقم 01065812014...');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
